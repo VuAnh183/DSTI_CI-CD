@@ -24,6 +24,26 @@ describe('User', () => {
       })
     })
 
+    it('create a new user with additional fields', (done) => {
+      const user = {
+        username: 'VuAnh',
+        firstname: 'VuAnh',
+        lastname: 'Dinh',
+        admin: true
+      }
+      
+      userController.create(user, (err, result) => {
+        expect(err).to.be.equal(null)
+        expect(result).to.be.equal('OK')
+        userController.get(user.username, (err, stored) => {
+          expect(err).to.be.equal(null)
+          expect(stored).to.eql({ firstname: 'VuAnh', lastname: 'Dinh' })
+          expect(stored).to.not.have.property('admin')
+          done()
+        })
+      })
+    })
+
     it('passing wrong user parameters', (done) => {
       const user = {
         firstname: 'Sergei',
